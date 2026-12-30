@@ -14,7 +14,7 @@ public class AdExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.autovia.sk/detail/citroen-c5-aircross-hybrid-145-e-dct6-plus/AmYLuIAovAw");
+        String query = "query=" + enc("https://www.autovia.sk/detail/skoda-superb-combi-20-tdi-scr-joy-4x4-dsg/AmhIjuDVXyR");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/autovia/ad?" + query))

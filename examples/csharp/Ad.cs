@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.autovia.sk/detail/citroen-c5-aircross-hybrid-145-e-dct6-plus/AmYLuIAovAw");
+    "query=" + Uri.EscapeDataString("https://www.autovia.sk/detail/skoda-superb-combi-20-tdi-scr-joy-4x4-dsg/AmhIjuDVXyR");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/autovia/ad?" + query);
 var body = await response.Content.ReadAsStringAsync();

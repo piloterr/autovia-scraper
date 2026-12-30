@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Autovia Scraper API by Piloterr – scrape Autovia data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autovia-scraper"><img src="images/banner.png" alt="Autovia Scraper API by Piloterr – scrape Autovia data as JSON" width="100%"></a>
 </p>
 
 # Autovia Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autovia-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Autovia Scraper API** lets you extract public data from Autovia as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Autovia Ad API** — Read one Autovia car ad in Slovakia: price, year, mileage, fuel, power, and seller.
-- **Autovia Search API** — Search Autovia used cars in Slovakia by keyword or listing URL, with price, year, mileage, and location.
+- **Autovia Ad API** — Read one car ad on Autovia.sk in Slovakia from its URL: price, year, mileage, power, engine size, fuel, gearbox, colour and seller.
+- **Autovia Search API** — Search car ads on Autovia.sk, a Slovak classifieds site, by brand or listing URL and get price, year, mileage, engine and seller for each car.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Autovia Ad API](#autovia-ad-api) | `/v2/autovia/ad` | 200 | Read one Autovia car ad in Slovakia |
-| [Autovia Search API](#autovia-search-api) | `/v2/autovia/search` | 200 | Search Autovia used cars in Slovakia by keyword or listing URL, with price, year, mileage, and location. |
+| [Autovia Ad API](#autovia-ad-api) | `/v2/autovia/ad` | 200 | Read one car ad on Autovia.sk in Slovakia from its URL |
+| [Autovia Search API](#autovia-search-api) | `/v2/autovia/search` | 200 | Search car ads on Autovia.sk, a Slovak classifieds site, by brand or listing URL and get price, year, mileage, engine and seller for each car. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autovia-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Autovia Ad API
 
-Read one Autovia car ad in Slovakia: price, year, mileage, fuel, power, and seller.
+Read one car ad on Autovia.sk in Slovakia from its URL: price, year, mileage, power, engine size, fuel, gearbox, colour and seller.
 
 `GET | POST https://api.piloterr.com/v2/autovia/ad` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Autovia car ad in Slovakia: price, year, mileage, fuel, power, and sell
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Autovia ad URL. |
+| `query` | string | ✅ | Full URL of an ad on autovia.sk, with /detail/ in its path, such as a url value returned by Autovia Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/autovia/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.autovia.sk/detail/citroen-c5-aircross-hybrid-145-e-dct6-plus/AmYLuIAovAw",
+        "query": "https://www.autovia.sk/detail/skoda-superb-combi-20-tdi-scr-joy-4x4-dsg/AmhIjuDVXyR",
     },
     timeout=120,
 )
@@ -101,7 +101,7 @@ type AutoviaAd = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.autovia.sk/detail/citroen-c5-aircross-hybrid-145-e-dct6-plus/AmYLuIAovAw",
+  "query": "https://www.autovia.sk/detail/skoda-superb-combi-20-tdi-scr-joy-4x4-dsg/AmhIjuDVXyR",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/autovia/ad?${params}`, {
@@ -122,7 +122,7 @@ POST https://api.piloterr.com/v2/autovia/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.autovia.sk/detail/citroen-c5-aircross-hybrid-145-e-dct6-plus/AmYLuIAovAw"}
+{"query": "https://www.autovia.sk/detail/skoda-superb-combi-20-tdi-scr-joy-4x4-dsg/AmhIjuDVXyR"}
 ```
 </details>
 
@@ -132,22 +132,22 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "AmYLuIAovAw",
-  "url": "https://www.autovia.sk/detail/citroen-c5-aircross-hybrid-145-e-dct6-plus/AmYLuIAovAw",
-  "body": "SUV",
-  "fuel": "Hybrid (Elektrina - benzín)",
-  "name": "Citroën C5 Aircross Hybrid 145 ë-DCT6 Plus",
-  "year": 2026,
+  "id": "AmhIjuDVXyR",
+  "url": "https://www.autovia.sk/detail/skoda-superb-combi-20-tdi-scr-joy-4x4-dsg/AmhIjuDVXyR",
+  "body": "Combi",
+  "fuel": "Diesel",
+  "name": "Škoda Superb Combi 2.0 TDI EVO 147kW 4x4 DSG",
+  "year": 2022,
   "color": "Šedá/ sivá",
-  "image": "https://img.autovia.sk/foto/Njk1eDU1MC9maWx0ZXJzOnF1YWxpdHkoODUpOmZvcm1hdCh3ZWJwKS9hc2s=/NPW3gCtDsw_fss",
-  "price": 26900,
-  "mileage": 132,
-  "location": "Bardejov",
-  "power_kw": 100,
-  "engine_cc": 1199,
+  "image": "https://img.autovia.sk/foto/Njk1eDU1MC9maWx0ZXJzOndhdGVybWFyayhhZXUvUm03TDJEV1lFX2ZzcywtMjAsMjAsMTAsMjAsbm9uZSk6cXVhbGl0eSg4NSk6Zm9ybWF0K…",
+  "price": 20990,
+  "mileage": 112428,
+  "location": "Prievidza",
+  "power_kw": 147,
+  "engine_cc": 1968,
   "seller_name": "example",
-  "transmission": "6-st. automatická",
-  "price_display": "26 900 €"
+  "transmission": "7-st. automatická",
+  "price_display": "20 990 €"
 }
 ```
 
@@ -155,26 +155,26 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `body` | string |  |
-| `fuel` | string |  |
-| `name` | string |  |
-| `year` | integer |  |
-| `color` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `mileage` | integer |  |
-| `location` | string |  |
-| `power_kw` | integer |  |
-| `engine_cc` | integer |  |
-| `seller_name` | string |  |
-| `transmission` | string |  |
-| `price_display` | string |  |
+| `id` | string | Identifier of the ad, the last part of its URL. |
+| `url` | string | URL of the ad. |
+| `body` | string | Body type, such as SUV or Combi. |
+| `fuel` | string | Fuel type, in Slovak. |
+| `name` | string | Title of the ad. |
+| `year` | integer | Model year of the car. |
+| `color` | string | Colour, in Slovak. |
+| `image` | string | URL of the main photo. |
+| `price` | integer | Asking price in euros. |
+| `mileage` | integer | Odometer reading in kilometres. |
+| `location` | string | Town of the seller, when published. |
+| `power_kw` | integer | Engine power in kW. |
+| `engine_cc` | integer | Engine displacement in cubic centimetres. |
+| `seller_name` | string | Name of the seller, when published. |
+| `transmission` | string | Gearbox, in Slovak. |
+| `price_display` | string | Price formatted with the euro sign. |
 
 ## Autovia Search API
 
-Search Autovia used cars in Slovakia by keyword or listing URL, with price, year, mileage, and location.
+Search car ads on Autovia.sk, a Slovak classifieds site, by brand or listing URL and get price, year, mileage, engine and seller for each car.
 
 `GET | POST https://api.piloterr.com/v2/autovia/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -182,7 +182,7 @@ Search Autovia used cars in Slovakia by keyword or listing URL, with price, year
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or an Autovia listing URL. |
+| `query` | string | ✅ | A brand, a brand and model, or the URL of a listing page on autovia.sk, which keeps its filters and page number. Up to 300 characters. |
 
 ### Python example
 
@@ -195,7 +195,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/autovia/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.autovia.sk/vysledky/osobne-vozidla/",
+        "query": "skoda",
     },
     timeout=120,
 )
@@ -237,7 +237,7 @@ type AutoviaSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.autovia.sk/vysledky/osobne-vozidla/",
+  "query": "skoda",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/autovia/search?${params}`, {
@@ -258,7 +258,7 @@ POST https://api.piloterr.com/v2/autovia/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.autovia.sk/vysledky/osobne-vozidla/"}
+{"query": "skoda"}
 ```
 </details>
 
@@ -270,26 +270,44 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "AmYLuIAovAw",
-      "url": "https://www.autovia.sk/detail/citroen-c5-aircross-hybrid-145-e-dct6-plus/AmYLuIAovAw",
+      "id": "AevbLbUyCqM",
+      "url": "https://www.autovia.sk/detail/skoda-kodiaq-tsi-iv-150kw-dsg-sportline-plug-in-hybridmod2026-zaruke/AevbLbUyCqM",
       "body": "SUV",
-      "fuel": "Hybrid (Elektrina - benzín)",
-      "name": "Citroën C5 Aircross Hybrid 145 ë-DCT6 Plus",
-      "year": 2026,
+      "fuel": "Plug-in hybrid",
+      "name": "Škoda Kodiaq TSI iV 150kW DSG SportLine.Mod.2026 Zaruke.Panorama.PHEV..",
+      "year": 2025,
       "color": "Šedá/ sivá",
-      "image": "https://img.autovia.sk/foto/Njk1eDU1MC9maWx0ZXJzOnF1YWxpdHkoODUpOmZvcm1hdCh3ZWJwKS9hc2s=/NPW3gCtDsw_fss",
-      "price": 26900,
-      "mileage": 132,
-      "location": "Bardejov",
-      "power_kw": 100,
-      "engine_cc": 1199,
+      "image": "https://img.autovia.sk/foto/Njk1eDU1MC9maWx0ZXJzOnF1YWxpdHkoODUpOmZvcm1hdCh3ZWJwKS9hZXU=/BBFt_YGx7_fss?st=jlpoQ7E8rGXCWsMxQmRCvEpacOUKFKc…",
+      "price": 44980,
+      "mileage": 32000,
+      "location": "Komárno",
+      "power_kw": 150,
+      "engine_cc": 1498,
       "seller_name": "example",
       "transmission": "6-st. automatická",
-      "price_display": "26 900 €"
+      "price_display": "44 980 €"
+    },
+    {
+      "id": "AmPg2UzCWWq",
+      "url": "https://www.autovia.sk/detail/skoda-fabia-combi-10-tsi-125/AmPg2UzCWWq",
+      "body": "Combi",
+      "fuel": "Benzín",
+      "name": "Škoda Fabia Combi TOP výbava kúpená v SR",
+      "year": 2021,
+      "color": "Čierna",
+      "image": "https://img.autovia.sk/foto/Njk1eDU1MC9maWx0ZXJzOnF1YWxpdHkoODUpOmZvcm1hdCh3ZWJwKS9hZXU=/Chr6AD9Xk_fss?st=G9QMHppGOiZ8nI3rmRVOkL_p2VjpWaD…",
+      "price": 11990,
+      "mileage": 118129,
+      "location": "Prievidza",
+      "power_kw": 70,
+      "engine_cc": 999,
+      "seller_name": "example",
+      "transmission": "5-st. manuálna",
+      "price_display": "11 990 €"
     }
   ],
   "pagination": {
-    "next": "https://www.autovia.sk/vysledky/osobne-vozidla/?page=2",
+    "next": "https://www.autovia.sk/vysledky/osobne-vozidla/skoda/?page=2",
     "page": 1,
     "per_page": 20,
     "total_pages": 50,
@@ -302,7 +320,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Car ads of the page: id, name, url, price in euros, price_display, year, mileage in km, power_kw, engine_cc, fuel, body, transmission, color, location, seller_n |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].body` | string |  |
@@ -319,7 +337,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].seller_name` | string |  |
 | `results[].transmission` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (ads on this page), total_results (always null), total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -353,7 +371,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Autovia plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Autovia plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=autovia-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -369,7 +387,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/autovia/ad` **200**, `/v2/autovia/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/autovia/ad` **200**, `/v2/autovia/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=autovia-scraper) for plans.
 
 ### What data does the Autovia API return?
 
@@ -397,31 +415,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=autovia-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=autovia-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autovia-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autovia-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Autovia is a trademark of its respective owner. This repository is not affiliated with or endorsed by Autovia. Examples are released under the MIT license.</sub>

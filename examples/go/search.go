@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.autovia.sk/vysledky/osobne-vozidla/")
+	params.Set("query", "skoda")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/autovia/search?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
